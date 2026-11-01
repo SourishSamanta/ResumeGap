@@ -1,4 +1,8 @@
 const mongoose = require('mongoose')
+const dns = require('node:dns');
+
+// Configure Google Public DNS to resolve MongoDB Atlas SRV records
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 async function connectToDB(){
     try{
